@@ -1,0 +1,106 @@
+{
+  "dale_full_apose": {
+    "rembg_fg_ratio": 0.1754,
+    "shape_time_s": 457.15,
+    "shape_peak_vram_gb": 2.86,
+    "shape_vertices": 181416,
+    "shape_faces": 362832,
+    "paint_time_s": 153.99,
+    "paint_peak_vram_gb": 6.084,
+    "total_time_s": 611.14,
+    "peak_vram_gb": 6.084,
+    "pbr_success": true,
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\hunyuan21\\dale_full_apose_hy21.glb",
+    "vertices": 23582,
+    "faces": 40000,
+    "has_albedo": true,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "has_metallic_roughness": true,
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "file_size_mb": 5.84
+  },
+  "mr_crow_part_head": {
+    "rembg_fg_ratio": 0.2898,
+    "shape_time_s": 311.59,
+    "shape_peak_vram_gb": 2.859,
+    "shape_vertices": 263275,
+    "shape_faces": 526548,
+    "paint_time_s": 174.75,
+    "paint_peak_vram_gb": 7.229,
+    "total_time_s": 486.34,
+    "peak_vram_gb": 7.229,
+    "pbr_success": true,
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\hunyuan21\\mr_crow_part_head_hy21.glb",
+    "vertices": 24101,
+    "faces": 40000,
+    "has_albedo": true,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "has_metallic_roughness": true,
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "file_size_mb": 3.3
+  },
+  "typewriter_body": {
+    "rembg_fg_ratio": 0.4125,
+    "shape_time_s": 295.89,
+    "shape_peak_vram_gb": 2.861,
+    "shape_vertices": 732519,
+    "shape_faces": 1465290,
+    "paint_time_s": 261.2,
+    "paint_peak_vram_gb": 7.415,
+    "total_time_s": 557.09,
+    "peak_vram_gb": 7.415,
+    "pbr_success": true,
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\hunyuan21\\typewriter_body_hy21.glb",
+    "vertices": 31808,
+    "faces": 40000,
+    "has_albedo": true,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "has_metallic_roughness": true,
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "file_size_mb": 8.03
+  },
+  "armchair_body": {
+    "rembg_fg_ratio": 0.3889,
+    "shape_time_s": 304.84,
+    "shape_peak_vram_gb": 2.86,
+    "shape_vertices": 613435,
+    "shape_faces": 1226872,
+    "paint_time_s": 361.95,
+    "paint_peak_vram_gb": 7.483,
+    "total_time_s": 666.79,
+    "peak_vram_gb": 7.483,
+    "pbr_success": true,
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\hunyuan21\\armchair_body_hy21.glb",
+    "vertices": 25992,
+    "faces": 40000,
+    "has_albedo": true,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "has_metallic_roughness": true,
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "file_size_mb": 6.5
+  }
+}

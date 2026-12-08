@@ -1,0 +1,38 @@
+{
+  "trellis2_mode": "comfyui_api",
+  "comfyui_dir": "C:/ComfyUI_Trellis",
+  "comfyui_python": "C:/ComfyUI_Trellis/.venv/Scripts/python.exe",
+  "comfyui_url": "http://127.0.0.1:8188",
+  "comfyui_bypass_proxy": true,
+  "comfyui_workflow_lowvram": "C:/ComfyUI_Trellis/workflows/trellis2_512_arch_lowvram.json",
+  "comfyui_workflow_autorig": "C:/ComfyUI_Trellis/workflows/trellis2_character_autorig.json",
+  "blender_exe": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "use_denoising": true,
+    "denoiser": "OPTIX",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "use_persistent_data": true,
+    "samples": 24,
+    "adaptive_threshold": 0.04,
+    "max_bounces": 6,
+    "preview_resolution": [1920, 1080],
+    "turntable_resolution": [1280, 720],
+    "turntable_frames": 72,
+    "fps": 24
+  },
+  "mobile_export": {
+    "max_texture_size": 1024,
+    "image_format": "JPEG",
+    "jpeg_quality": 88,
+    "target_device": "Samsung Galaxy S24 FE"
+  },
+  "paths": {
+    "concept_images_dir": "assets_source/concepts",
+    "raw_glb_dir": "assets_source/raw_glb",
+    "godot_models_dir": "godot_project/assets/models",
+    "renders_dir": "renders"
+  }
+}

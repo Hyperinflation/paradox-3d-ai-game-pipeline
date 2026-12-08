@@ -1,0 +1,46 @@
+# Python / Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Logs & Temp
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Godot 4 Cache, Build Artifacts & Heavy Generated 3D Binaries
+godot_project/.godot/
+godot_project/builds/
+*.apk
+*.apk.idsig
+*.aab
+*.keystore
+*.jks
+
+# Large 3D Asset & Video Outputs (regenerate via tools/ scripts)
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.mtl
+*.mp4
+*.mkv
+*.mov
+*.exr
+godot_project/assets/models/*
+!godot_project/assets/models/README.md
+
+# Raw / Intermediate Working Renders (curated showcase images live in docs/images/)
+assets_source/raw_glb/
+assets_source/blend_rigs/
+assets_source/benchmark/hunyuan21/*.glb
+assets_source/benchmark/partcrafter/
+!assets_source/benchmark/partcrafter/partcrafter_metrics.json
+renders/

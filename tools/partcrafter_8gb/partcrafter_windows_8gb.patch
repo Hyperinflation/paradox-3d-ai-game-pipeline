@@ -1,0 +1,89 @@
+diff --git a/src/models/autoencoders/autoencoder_kl_triposg.py b/src/models/autoencoders/autoencoder_kl_triposg.py
+index 6aafff9..5fa763f 100755
+--- a/src/models/autoencoders/autoencoder_kl_triposg.py
++++ b/src/models/autoencoders/autoencoder_kl_triposg.py
+@@ -8,11 +8,15 @@ from diffusers.models.attention_processor import Attention, AttentionProcessor
+ from diffusers.models.autoencoders.vae import DecoderOutput
+ from diffusers.models.modeling_outputs import AutoencoderKLOutput
+ from diffusers.models.modeling_utils import ModelMixin
+-from diffusers.models.normalization import FP32LayerNorm, LayerNorm
++from diffusers.models.normalization import FP32LayerNorm
++from torch.nn import LayerNorm
+ from diffusers.utils import logging
+ from diffusers.utils.accelerate_utils import apply_forward_hook
+ from einops import repeat
+-from torch_cluster import fps
++try:
++    from torch_cluster import fps
++except ImportError:
++    fps = None
+ from tqdm import tqdm
+ 
+ from ..attention_processor import FusedTripoSGAttnProcessor2_0, TripoSGAttnProcessor2_0, FlashTripo2AttnProcessor2_0
+diff --git a/src/models/embeddings.py b/src/models/embeddings.py
+index 1fdb5ea..5f4cd36 100755
+--- a/src/models/embeddings.py
++++ b/src/models/embeddings.py
+@@ -85,7 +85,8 @@ class FrequencyPositionalEmbedding(nn.Module):
+         """
+ 
+         if self.num_freqs > 0:
+-            embed = (x[..., None].contiguous() * self.frequencies).view(
++            freqs = self.frequencies.to(device=x.device, dtype=x.dtype)
++            embed = (x[..., None].contiguous() * freqs).view(
+                 *x.shape[:-1], -1
+             )
+             if self.include_input:
+diff --git a/src/models/transformers/partcrafter_transformer.py b/src/models/transformers/partcrafter_transformer.py
+index f499f2a..a98578b 100755
+--- a/src/models/transformers/partcrafter_transformer.py
++++ b/src/models/transformers/partcrafter_transformer.py
+@@ -109,8 +109,8 @@ from diffusers.models.modeling_utils import ModelMixin
+ from diffusers.models.normalization import (
+     AdaLayerNormContinuous,
+     FP32LayerNorm,
+-    LayerNorm,
+ )
++from torch.nn import LayerNorm
+ from diffusers.utils import (
+     USE_PEFT_BACKEND,
+     is_torch_version,
+diff --git a/src/pipelines/pipeline_partcrafter.py b/src/pipelines/pipeline_partcrafter.py
+index 2c6794b..9a15e8c 100755
+--- a/src/pipelines/pipeline_partcrafter.py
++++ b/src/pipelines/pipeline_partcrafter.py
+@@ -97,6 +97,8 @@ class PartCrafterPipeline(DiffusionPipeline, TransformerDiffusionMixin):
+     Pipeline for image to 3D part-level object generation.       
+     """
+ 
++    model_cpu_offload_seq = "image_encoder_dinov2->transformer->vae"
++
+     def __init__(
+         self,   
+         vae: TripoSGVAEModel,
+@@ -325,12 +327,13 @@ class PartCrafterPipeline(DiffusionPipeline, TransformerDiffusionMixin):
+         )
+         with self.progress_bar(total=batch_size) as progress_bar:
+             for i in range(batch_size):
+-                geometric_func = lambda x: self.vae.decode(latents[i].unsqueeze(0), sampled_points=x).sample
++                latent_i = latents[i].unsqueeze(0).to(dtype=dtype)
++                geometric_func = lambda x, _z=latent_i: self.vae.decode(_z, sampled_points=x.to(dtype=dtype)).sample
+                 try:
+                     mesh_v_f = hierarchical_extract_geometry(
+                         geometric_func,
+                         device,
+-                        dtype=latents.dtype,
++                        dtype=dtype,
+                         bounds=bounds,
+                         dense_octree_depth=dense_octree_depth,
+                         hierarchical_octree_depth=hierarchical_octree_depth,
+@@ -338,7 +341,8 @@ class PartCrafterPipeline(DiffusionPipeline, TransformerDiffusionMixin):
+                         # verbose=True
+                     )
+                     mesh = trimesh.Trimesh(mesh_v_f[0].astype(np.float32), mesh_v_f[1])
+-                except:
++                except Exception as e:
++                    print(f"[PartCrafter] Warning: failed to decode part {i}: {e}", flush=True)
+                     mesh_v_f = None
+                     mesh = None
+                 output.append(mesh_v_f)

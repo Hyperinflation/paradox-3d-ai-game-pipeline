@@ -1,0 +1,781 @@
+diff --git a/hy3dpaint/DifferentiableRenderer/mesh_utils.py b/hy3dpaint/DifferentiableRenderer/mesh_utils.py
+index 5b3e831..acae735 100644
+--- a/hy3dpaint/DifferentiableRenderer/mesh_utils.py
++++ b/hy3dpaint/DifferentiableRenderer/mesh_utils.py
+@@ -14,7 +14,10 @@
+ 
+ import os
+ import cv2
+-import bpy
++try:
++    import bpy
++except ImportError:
++    bpy = None
+ import math
+ import numpy as np
+ from io import StringIO
+@@ -264,21 +267,52 @@ def convert_obj_to_glb(
+     auto_smooth_angle: float = 60,
+     merge_vertices: bool = False,
+ ) -> bool:
+-    """Convert OBJ file to GLB format using Blender."""
+-    try:
+-        _setup_blender_scene()
+-        _clear_scene_objects()
+-
+-        # Import OBJ file
+-        bpy.ops.wm.obj_import(filepath=obj_path)
+-        _select_mesh_objects()
+-
+-        # Process meshes
+-        _merge_vertices_if_needed(merge_vertices)
+-        _apply_shading(shade_type, auto_smooth_angle)
+-
+-        # Export to GLB
+-        bpy.ops.export_scene.gltf(filepath=glb_path, use_active_scene=True)
+-        return True
+-    except Exception:
+-        return False
++    """Convert OBJ file to GLB format using Blender if available, else trimesh PBR."""
++    if bpy is not None:
++        try:
++            _setup_blender_scene()
++            _clear_scene_objects()
++            bpy.ops.wm.obj_import(filepath=obj_path)
++            _select_mesh_objects()
++            _merge_vertices_if_needed(merge_vertices)
++            _apply_shading(shade_type, auto_smooth_angle)
++            bpy.ops.export_scene.gltf(filepath=glb_path, use_active_scene=True)
++            return True
++        except Exception:
++            pass
++
++    import trimesh
++    from PIL import Image
++
++    base_path = os.path.splitext(obj_path)[0]
++    albedo_path = f"{base_path}.jpg"
++    metallic_path = f"{base_path}_metallic.jpg"
++    roughness_path = f"{base_path}_roughness.jpg"
++
++    mesh = trimesh.load(obj_path, force="mesh", process=False)
++    albedo_img = Image.open(albedo_path).convert("RGB") if os.path.exists(albedo_path) else None
++
++    mr_img = None
++    if os.path.exists(metallic_path) and os.path.exists(roughness_path):
++        m_arr = np.array(Image.open(metallic_path).convert("L"))
++        r_arr = np.array(Image.open(roughness_path).convert("L"))
++        if m_arr.shape != r_arr.shape:
++            r_arr = np.array(Image.open(roughness_path).convert("L").resize((m_arr.shape[1], m_arr.shape[0])))
++        mr_arr = np.zeros((m_arr.shape[0], m_arr.shape[1], 3), dtype=np.uint8)
++        mr_arr[:, :, 0] = 255
++        mr_arr[:, :, 1] = r_arr
++        mr_arr[:, :, 2] = m_arr
++        mr_img = Image.fromarray(mr_arr, mode="RGB")
++
++    pbr_mat = trimesh.visual.material.PBRMaterial(
++        name="Hunyuan3D_PBR",
++        baseColorFactor=[1.0, 1.0, 1.0, 1.0],
++        baseColorTexture=albedo_img,
++        metallicRoughnessTexture=mr_img,
++        metallicFactor=1.0 if mr_img is not None else 0.0,
++        roughnessFactor=1.0 if mr_img is not None else 0.7,
++    )
++    if hasattr(mesh.visual, "uv") and mesh.visual.uv is not None:
++        mesh.visual = trimesh.visual.TextureVisuals(uv=mesh.visual.uv, material=pbr_mat)
++    mesh.export(glb_path)
++    return True
+diff --git a/hy3dpaint/custom_rasterizer/custom_rasterizer/render.py b/hy3dpaint/custom_rasterizer/custom_rasterizer/render.py
+index 9d06b51..7501be4 100644
+--- a/hy3dpaint/custom_rasterizer/custom_rasterizer/render.py
++++ b/hy3dpaint/custom_rasterizer/custom_rasterizer/render.py
+@@ -1,26 +1,266 @@
+-# Hunyuan 3D is licensed under the TENCENT HUNYUAN NON-COMMERCIAL LICENSE AGREEMENT
+-# except for the third-party components listed below.
+-# Hunyuan 3D does not impose any additional limitations beyond what is outlined
+-# in the repsective licenses of these third-party components.
+-# Users must comply with all terms and conditions of original licenses of these third-party
+-# components and must ensure that the usage of the third party components adheres to
+-# all relevant laws and regulations.
+-
+-# For avoidance of doubts, Hunyuan 3D means the large language models and
+-# their software and algorithms, including trained model weights, parameters (including
+-# optimizer states), machine-learning model code, inference-enabling code, training-enabling code,
+-# fine-tuning enabling code and other elements of the foregoing made publicly available
+-# by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
+-
+-import custom_rasterizer_kernel
+ import torch
+ 
++try:
++    import custom_rasterizer_kernel as _crk
++except ImportError:
++    _crk = None
+ 
+-def rasterize(pos, tri, resolution, clamp_depth=torch.zeros(0), use_depth_prior=0):
++_CUPY_KERNELS = None
++
++_CUDA_SRC = r'''
++#define INT64 unsigned long long
++#define MAXINT 2147483647LL
++
++__device__ inline float calculateSignedArea2(const float* a, const float* b, const float* c) {
++    return ((c[0] - a[0]) * (b[1] - a[1]) - (b[0] - a[0]) * (c[1] - a[1]));
++}
++
++__device__ inline void calculateBarycentricCoordinate(
++    const float* a, const float* b, const float* c, const float* p, float* barycentric
++) {
++    float beta_tri = calculateSignedArea2(a, p, c);
++    float gamma_tri = calculateSignedArea2(a, b, p);
++    float area = calculateSignedArea2(a, b, c);
++    if (area == 0.0f) {
++        barycentric[0] = -1.0f;
++        barycentric[1] = -1.0f;
++        barycentric[2] = -1.0f;
++        return;
++    }
++    float tri_inv = 1.0f / area;
++    float beta = beta_tri * tri_inv;
++    float gamma = gamma_tri * tri_inv;
++    float alpha = 1.0f - beta - gamma;
++    barycentric[0] = alpha;
++    barycentric[1] = beta;
++    barycentric[2] = gamma;
++}
++
++__device__ inline bool isBarycentricCoordInBounds(const float* b) {
++    return b[0] >= 0.0f && b[0] <= 1.0f &&
++           b[1] >= 0.0f && b[1] <= 1.0f &&
++           b[2] >= 0.0f && b[2] <= 1.0f;
++}
++
++extern "C" __global__ void rasterizeImagecoordsKernelGPU(
++    const float* __restrict__ V,
++    const int* __restrict__ F,
++    const float* __restrict__ d,
++    INT64* __restrict__ zbuffer,
++    float occlusion_trunc,
++    int width,
++    int height,
++    int num_vertices,
++    int num_faces,
++    int use_depth_prior
++) {
++    int f = blockIdx.x * blockDim.x + threadIdx.x;
++    if (f >= num_faces) return;
++
++    const float* vt0_ptr = V + (F[f * 3] * 4);
++    const float* vt1_ptr = V + (F[f * 3 + 1] * 4);
++    const float* vt2_ptr = V + (F[f * 3 + 2] * 4);
++
++    float w0 = vt0_ptr[3];
++    float w1 = vt1_ptr[3];
++    float w2 = vt2_ptr[3];
++    if (w0 == 0.0f || w1 == 0.0f || w2 == 0.0f) return;
++
++    float vt0[3] = {
++        (vt0_ptr[0] / w0 * 0.5f + 0.5f) * (width - 1) + 0.5f,
++        (0.5f + 0.5f * vt0_ptr[1] / w0) * (height - 1) + 0.5f,
++        vt0_ptr[2] / w0 * 0.49999f + 0.5f
++    };
++    float vt1[3] = {
++        (vt1_ptr[0] / w1 * 0.5f + 0.5f) * (width - 1) + 0.5f,
++        (0.5f + 0.5f * vt1_ptr[1] / w1) * (height - 1) + 0.5f,
++        vt1_ptr[2] / w1 * 0.49999f + 0.5f
++    };
++    float vt2[3] = {
++        (vt2_ptr[0] / w2 * 0.5f + 0.5f) * (width - 1) + 0.5f,
++        (0.5f + 0.5f * vt2_ptr[1] / w2) * (height - 1) + 0.5f,
++        vt2_ptr[2] / w2 * 0.49999f + 0.5f
++    };
++
++    float x_min = fminf(vt0[0], fminf(vt1[0], vt2[0]));
++    float x_max = fmaxf(vt0[0], fmaxf(vt1[0], vt2[0]));
++    float y_min = fminf(vt0[1], fminf(vt1[1], vt2[1]));
++    float y_max = fmaxf(vt0[1], fmaxf(vt1[1], vt2[1]));
++
++    int px_start = (int)floorf(x_min);
++    int px_end = (int)ceilf(x_max);
++    int py_start = (int)floorf(y_min);
++    int py_end = (int)ceilf(y_max);
++
++    if (px_start < 0) px_start = 0;
++    if (px_end >= width) px_end = width - 1;
++    if (py_start < 0) py_start = 0;
++    if (py_end >= height) py_end = height - 1;
++
++    for (int px = px_start; px <= px_end; ++px) {
++        for (int py = py_start; py <= py_end; ++py) {
++            float vt[2] = {px + 0.5f, py + 0.5f};
++            float bary[3];
++            calculateBarycentricCoordinate(vt0, vt1, vt2, vt, bary);
++            if (isBarycentricCoordInBounds(bary)) {
++                int pixel = py * width + px;
++                float depth = bary[0] * vt0[2] + bary[1] * vt1[2] + bary[2] * vt2[2];
++                float depth_thres = 0.0f;
++                if (use_depth_prior && d != 0) {
++                    depth_thres = d[pixel] * 0.49999f + 0.5f + occlusion_trunc;
++                }
++                if (depth < depth_thres) continue;
++                int z_quantize = (int)(depth * (float)(2 << 17));
++                if (z_quantize < 0) z_quantize = 0;
++                INT64 token = (INT64)z_quantize * (INT64)MAXINT + (INT64)(f + 1);
++                atomicMin(&zbuffer[pixel], token);
++            }
++        }
++    }
++}
++
++extern "C" __global__ void barycentricFromImgcoordGPU(
++    const float* __restrict__ V,
++    const int* __restrict__ F,
++    int* __restrict__ findices,
++    const INT64* __restrict__ zbuffer,
++    int width,
++    int height,
++    int num_vertices,
++    int num_faces,
++    float* __restrict__ barycentric_map
++) {
++    int pix = blockIdx.x * blockDim.x + threadIdx.x;
++    if (pix >= width * height) return;
++
++    INT64 f = zbuffer[pix] % (INT64)MAXINT;
++    if (f == (INT64)(MAXINT - 1)) {
++        findices[pix] = 0;
++        barycentric_map[pix * 3] = 0.0f;
++        barycentric_map[pix * 3 + 1] = 0.0f;
++        barycentric_map[pix * 3 + 2] = 0.0f;
++        return;
++    }
++
++    findices[pix] = (int)f;
++    int fi = (int)f - 1;
++    float barycentric[3] = {0.0f, 0.0f, 0.0f};
++    if (fi >= 0 && fi < num_faces) {
++        float vt[2] = {float(pix % width) + 0.5f, float(pix / width) + 0.5f};
++        const float* vt0_ptr = V + (F[fi * 3] * 4);
++        const float* vt1_ptr = V + (F[fi * 3 + 1] * 4);
++        const float* vt2_ptr = V + (F[fi * 3 + 2] * 4);
++
++        float vt0[2] = {
++            (vt0_ptr[0] / vt0_ptr[3] * 0.5f + 0.5f) * (width - 1) + 0.5f,
++            (0.5f + 0.5f * vt0_ptr[1] / vt0_ptr[3]) * (height - 1) + 0.5f
++        };
++        float vt1[2] = {
++            (vt1_ptr[0] / vt1_ptr[3] * 0.5f + 0.5f) * (width - 1) + 0.5f,
++            (0.5f + 0.5f * vt1_ptr[1] / vt1_ptr[3]) * (height - 1) + 0.5f
++        };
++        float vt2[2] = {
++            (vt2_ptr[0] / vt2_ptr[3] * 0.5f + 0.5f) * (width - 1) + 0.5f,
++            (0.5f + 0.5f * vt2_ptr[1] / vt2_ptr[3]) * (height - 1) + 0.5f
++        };
++
++        calculateBarycentricCoordinate(vt0, vt1, vt2, vt, barycentric);
++
++        barycentric[0] = barycentric[0] / vt0_ptr[3];
++        barycentric[1] = barycentric[1] / vt1_ptr[3];
++        barycentric[2] = barycentric[2] / vt2_ptr[3];
++        float denom = barycentric[0] + barycentric[1] + barycentric[2];
++        if (denom != 0.0f) {
++            float w = 1.0f / denom;
++            barycentric[0] *= w;
++            barycentric[1] *= w;
++            barycentric[2] *= w;
++        }
++    }
++    barycentric_map[pix * 3] = barycentric[0];
++    barycentric_map[pix * 3 + 1] = barycentric[1];
++    barycentric_map[pix * 3 + 2] = barycentric[2];
++}
++'''
++
++
++def _get_cupy_kernels():
++    global _CUPY_KERNELS
++    if _CUPY_KERNELS is None:
++        import os
++        torch_root = os.path.dirname(torch.__file__)
++        os.environ.setdefault("CUDA_PATH", torch_root)
++        torch_lib = os.path.join(torch_root, "lib")
++        if torch_lib not in os.environ.get("PATH", ""):
++            os.environ["PATH"] = torch_lib + os.pathsep + os.environ.get("PATH", "")
++        import cupy as cp
++        k_rast = cp.RawKernel(_CUDA_SRC, "rasterizeImagecoordsKernelGPU")
++        k_bary = cp.RawKernel(_CUDA_SRC, "barycentricFromImgcoordGPU")
++        _CUPY_KERNELS = (cp, k_rast, k_bary)
++    return _CUPY_KERNELS
++
++
++def rasterize(pos, tri, resolution, clamp_depth=None, use_depth_prior=0):
++    if clamp_depth is None:
++        clamp_depth = torch.zeros(0, device=pos.device, dtype=torch.float32)
+     assert pos.device == tri.device
+-    findices, barycentric = custom_rasterizer_kernel.rasterize_image(
+-        pos[0], tri, clamp_depth, resolution[1], resolution[0], 1e-6, use_depth_prior
+-    )
++
++    if _crk is not None:
++        findices, barycentric = _crk.rasterize_image(
++            pos[0], tri, clamp_depth, resolution[1], resolution[0], 1e-6, use_depth_prior
++        )
++        return findices, barycentric
++
++    cp, k_rast, k_bary = _get_cupy_kernels()
++    V = pos[0].contiguous().to(torch.float32)
++    F = tri.contiguous().to(torch.int32)
++    height, width = int(resolution[0]), int(resolution[1])
++    num_vertices = int(V.shape[0])
++    num_faces = int(F.shape[0])
++
++    MAXINT = 2147483647
++    maxint = MAXINT * MAXINT + (MAXINT - 1)
++
++    findices = torch.zeros((height, width), dtype=torch.int32, device=V.device)
++    z_min = torch.full((height, width), maxint, dtype=torch.int64, device=V.device)
++    barycentric = torch.zeros((height, width, 3), dtype=torch.float32, device=V.device)
++
++    d_ptr = int(clamp_depth.contiguous().data_ptr()) if (use_depth_prior and clamp_depth.numel() > 0) else 0
++
++    stream = cp.cuda.ExternalStream(torch.cuda.current_stream(V.device).cuda_stream)
++    with stream:
++        grid_f = ((num_faces + 255) // 256,)
++        k_rast(
++            grid_f, (256,),
++            (
++                V.data_ptr(),
++                F.data_ptr(),
++                d_ptr,
++                z_min.data_ptr(),
++                cp.float32(1e-6),
++                cp.int32(width),
++                cp.int32(height),
++                cp.int32(num_vertices),
++                cp.int32(num_faces),
++                cp.int32(int(use_depth_prior)),
++            ),
++        )
++        grid_p = ((width * height + 255) // 256,)
++        k_bary(
++            grid_p, (256,),
++            (
++                V.data_ptr(),
++                F.data_ptr(),
++                findices.data_ptr(),
++                z_min.data_ptr(),
++                cp.int32(width),
++                cp.int32(height),
++                cp.int32(num_vertices),
++                cp.int32(num_faces),
++                barycentric.data_ptr(),
++            ),
++        )
++
+     return findices, barycentric
+ 
+ 
+diff --git a/hy3dpaint/hunyuanpaintpbr/__init__.py b/hy3dpaint/hunyuanpaintpbr/__init__.py
+index 930d2fc..8f9e8f4 100644
+--- a/hy3dpaint/hunyuanpaintpbr/__init__.py
++++ b/hy3dpaint/hunyuanpaintpbr/__init__.py
+@@ -13,7 +13,10 @@
+ # by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
+ 
+ from .pipeline import HunyuanPaintPipeline
+-from .unet.model import HunyuanPaint
++try:
++    from .unet.model import HunyuanPaint
++except ImportError:
++    HunyuanPaint = None
+ from .unet.modules import (
+     Dino_v2,
+     Basic2p5DTransformerBlock,
+diff --git a/hy3dpaint/hunyuanpaintpbr/pipeline.py b/hy3dpaint/hunyuanpaintpbr/pipeline.py
+index 871dae5..8489325 100644
+--- a/hy3dpaint/hunyuanpaintpbr/pipeline.py
++++ b/hy3dpaint/hunyuanpaintpbr/pipeline.py
+@@ -220,7 +220,10 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+         images_vae = [torch.tensor(np.array(image) / 255.0) for image in images]
+         images_vae = [image_vae.unsqueeze(0).permute(0, 3, 1, 2).unsqueeze(0) for image_vae in images_vae]
+         images_vae = torch.cat(images_vae, dim=1)
+-        images_vae = images_vae.to(device=self.vae.device, dtype=self.unet.dtype)
++        # Move VAE to GPU for encoding input/normal/position maps, then offload to CPU
++        exec_dev = torch.device("cuda")
++        self.vae.to(exec_dev)
++        images_vae = images_vae.to(device=exec_dev, dtype=self.unet.dtype)
+ 
+         batch_size = images_vae.shape[0]
+         N_ref = images_vae.shape[1]
+@@ -264,12 +267,15 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+             cached_condition["position_maps"] = cached_condition["images_position"]
+             cached_condition["embeds_position"] = self.encode_images(cached_condition["images_position"])
+ 
++        self.vae.to("cpu")
++        torch.cuda.empty_cache()
++
+         if self.unet.use_learned_text_clip:
+ 
+             all_shading_tokens = []
+             for token in self.unet.pbr_setting:
+                 all_shading_tokens.append(
+-                    getattr(self.unet, f"learned_text_clip_{token}").unsqueeze(dim=0).repeat(batch_size, 1, 1)
++                    getattr(self.unet, f"learned_text_clip_{token}").to(exec_dev).unsqueeze(dim=0).repeat(batch_size, 1, 1)
+                 )
+             prompt_embeds = torch.stack(all_shading_tokens, dim=1)
+             negative_prompt_embeds = torch.stack(all_shading_tokens, dim=1)
+@@ -280,7 +286,7 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+                 prompt = "high quality"
+             if isinstance(prompt, str):
+                 prompt = [prompt for _ in range(batch_size)]
+-            device = self._execution_device
++            device = torch.device("cuda")
+             prompt_embeds, _ = self.encode_prompt(
+                 prompt, device=device, num_images_per_prompt=num_images_per_prompt, do_classifier_free_guidance=False
+             )
+@@ -551,7 +557,9 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+         else:
+             batch_size = prompt_embeds.shape[0]
+ 
+-        device = self._execution_device
++        device = torch.device("cuda")
++        # Move UNet (including unet_dual for step 0) onto GPU
++        self.unet.to(device)
+ 
+         # 3. Encode input prompt
+         lora_scale = self.cross_attention_kwargs.get("scale", None) if self.cross_attention_kwargs is not None else None
+@@ -643,25 +651,60 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+                     latent_model_input, "(b n_pbr n) c h w ->b n_pbr n c h w", n=kwargs["num_in_batch"], n_pbr=n_pbr
+                 )
+ 
+-                # predict the noise residual
+-
+-                noise_pred = self.unet(
+-                    latent_model_input,
+-                    t,
+-                    encoder_hidden_states=prompt_embeds,
+-                    timestep_cond=timestep_cond,
+-                    cross_attention_kwargs=self.cross_attention_kwargs,
+-                    added_cond_kwargs=added_cond_kwargs,
+-                    return_dict=False,
+-                    **kwargs,
+-                )[0]
++                # predict the noise residual (low-VRAM sequential CFG chunking)
++                if self.do_classifier_free_guidance:
++                    if not hasattr(self, "_chunk_caches") or i == 0:
++                        self._chunk_caches = [{}, {}, {}]
++                    run_chunks = [0, 2] if self.guidance_rescale == 0.0 else [0, 1, 2]
++                    chunk_preds = {}
++                    for c_idx in run_chunks:
++                        c_kwargs = {}
++                        for k_arg, v_arg in kwargs.items():
++                            if k_arg == "cache":
++                                c_kwargs["cache"] = self._chunk_caches[c_idx]
++                            elif isinstance(v_arg, torch.Tensor) and v_arg.shape[0] == 3:
++                                c_kwargs[k_arg] = v_arg[c_idx : c_idx + 1]
++                            else:
++                                c_kwargs[k_arg] = v_arg
++                        c_pred = self.unet(
++                            latent_model_input[c_idx : c_idx + 1],
++                            t,
++                            encoder_hidden_states=prompt_embeds[c_idx : c_idx + 1],
++                            timestep_cond=timestep_cond,
++                            cross_attention_kwargs=self.cross_attention_kwargs,
++                            added_cond_kwargs=added_cond_kwargs,
++                            return_dict=False,
++                            **c_kwargs,
++                        )[0]
++                        chunk_preds[c_idx] = c_pred
++                    if self.guidance_rescale == 0.0:
++                        noise_pred_uncond = chunk_preds[0]
++                        noise_pred_ref = chunk_preds[0]
++                        noise_pred_full = chunk_preds[2]
++                    else:
++                        noise_pred_uncond, noise_pred_ref, noise_pred_full = (
++                            chunk_preds[0],
++                            chunk_preds[1],
++                            chunk_preds[2],
++                        )
++                    # Free unet_dual from GPU after step 0 caches reference features
++                    if i == 0 and hasattr(self.unet, "unet_dual") and self.unet.unet_dual is not None:
++                        self.unet.unet_dual.to("cpu")
++                        torch.cuda.empty_cache()
++                else:
++                    noise_pred = self.unet(
++                        latent_model_input,
++                        t,
++                        encoder_hidden_states=prompt_embeds,
++                        timestep_cond=timestep_cond,
++                        cross_attention_kwargs=self.cross_attention_kwargs,
++                        added_cond_kwargs=added_cond_kwargs,
++                        return_dict=False,
++                        **kwargs,
++                    )[0]
+                 latents = rearrange(latents, "b n_pbr n c h w -> (b n_pbr n) c h w")
+                 # perform guidance
+                 if self.do_classifier_free_guidance:
+-                    # noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+-                    # noise_pred = noise_pred_uncond + self.guidance_scale * (noise_pred_text - noise_pred_uncond)
+-                    noise_pred_uncond, noise_pred_ref, noise_pred_full = noise_pred.chunk(3)
+-
+                     if "camera_azims" in kwargs.keys():
+                         camera_azims = kwargs["camera_azims"]
+                     else:
+@@ -682,10 +725,15 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+                         .view(-1)
+                         .to(noise_pred_uncond)[:, None, None, None]
+                     )
+-                    noise_pred = noise_pred_uncond + self.guidance_scale * view_scale_tensor * (
+-                        noise_pred_ref - noise_pred_uncond
+-                    )
+-                    noise_pred += self.guidance_scale * view_scale_tensor * (noise_pred_full - noise_pred_ref)
++                    if self.guidance_rescale == 0.0:
++                        noise_pred = noise_pred_uncond + self.guidance_scale * view_scale_tensor * (
++                            noise_pred_full - noise_pred_uncond
++                        )
++                    else:
++                        noise_pred = noise_pred_uncond + self.guidance_scale * view_scale_tensor * (
++                            noise_pred_ref - noise_pred_uncond
++                        )
++                        noise_pred += self.guidance_scale * view_scale_tensor * (noise_pred_full - noise_pred_ref)
+ 
+                 if self.do_classifier_free_guidance and self.guidance_rescale > 0.0:
+                     # Based on 3.4. in https://arxiv.org/pdf/2305.08891.pdf
+@@ -713,8 +761,17 @@ class HunyuanPaintPipeline(StableDiffusionPipeline):
+                         step_idx = i // getattr(self.scheduler, "order", 1)
+                         callback(step_idx, t, latents)
+ 
++        # Offload UNet before VAE decode
++        self.unet.to("cpu")
++        if hasattr(self, "_chunk_caches"):
++            self._chunk_caches = [{}, {}, {}]
++        torch.cuda.empty_cache()
++
+         if not output_type == "latent":
++            self.vae.to(device)
+             image = self.vae.decode(latents / self.vae.config.scaling_factor, return_dict=False, generator=generator)[0]
++            self.vae.to("cpu")
++            torch.cuda.empty_cache()
+             image, has_nsfw_concept = self.run_safety_checker(image, device, prompt_embeds.dtype)
+         else:
+             image = latents
+diff --git a/hy3dpaint/textureGenPipeline.py b/hy3dpaint/textureGenPipeline.py
+index a582892..b6bf281 100644
+--- a/hy3dpaint/textureGenPipeline.py
++++ b/hy3dpaint/textureGenPipeline.py
+@@ -162,7 +162,7 @@ class Hunyuan3DPaintPipeline:
+             enhance_images["mr"][i] = self.models["super_model"](enhance_images["mr"][i])
+ 
+         ###########  Bake  ##########
+-        for i in range(len(enhance_images)):
++        for i in range(len(enhance_images["albedo"])):
+             enhance_images["albedo"][i] = enhance_images["albedo"][i].resize(
+                 (self.config.render_size, self.config.render_size)
+             )
+diff --git a/hy3dpaint/utils/image_super_utils.py b/hy3dpaint/utils/image_super_utils.py
+index 8d56d4f..6c41e5b 100644
+--- a/hy3dpaint/utils/image_super_utils.py
++++ b/hy3dpaint/utils/image_super_utils.py
+@@ -1,41 +1,67 @@
+-# Hunyuan 3D is licensed under the TENCENT HUNYUAN NON-COMMERCIAL LICENSE AGREEMENT
+-# except for the third-party components listed below.
+-# Hunyuan 3D does not impose any additional limitations beyond what is outlined
+-# in the repsective licenses of these third-party components.
+-# Users must comply with all terms and conditions of original licenses of these third-party
+-# components and must ensure that the usage of the third party components adheres to
+-# all relevant laws and regulations.
+-
+-# For avoidance of doubts, Hunyuan 3D means the large language models and
+-# their software and algorithms, including trained model weights, parameters (including
+-# optimizer states), machine-learning model code, inference-enabling code, training-enabling code,
+-# fine-tuning enabling code and other elements of the foregoing made publicly available
+-# by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
+-
+ import numpy as np
++import torch
+ from PIL import Image
+ 
+ 
+ class imageSuperNet:
++    """Tiled fp16 RealESRGAN 4x upscaler using spandrel (low VRAM, CPU-offloadable)."""
++
+     def __init__(self, config) -> None:
+-        from realesrgan import RealESRGANer
+-        from basicsr.archs.rrdbnet_arch import RRDBNet
+-
+-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
+-        upsampler = RealESRGANer(
+-            scale=4,
+-            model_path=config.realesrgan_ckpt_path,
+-            dni_weight=None,
+-            model=model,
+-            tile=0,
+-            tile_pad=10,
+-            pre_pad=0,
+-            half=True,
+-            gpu_id=None,
+-        )
+-        self.upsampler = upsampler
++        import spandrel
++
++        self.device = torch.device(config.device if hasattr(config, "device") else "cuda")
++        self.model = spandrel.ModelLoader().load_from_file(config.realesrgan_ckpt_path)
++        self.model.eval()
++        self.scale = getattr(self.model, "scale", 4)
++        self.tile = 256
++        self.tile_pad = 16
++        # Keep on CPU until called to save VRAM
++        self.model.to("cpu")
+ 
++    @torch.no_grad()
+     def __call__(self, image):
+-        output, _ = self.upsampler.enhance(np.array(image))
+-        output = Image.fromarray(output)
+-        return output
++        arr = np.array(image.convert("RGB"), dtype=np.float32) / 255.0
++        img_t = torch.from_numpy(arr).permute(2, 0, 1).unsqueeze(0)
++
++        self.model.to(self.device, dtype=torch.float16)
++        try:
++            _, _, h, w = img_t.shape
++            out_h, out_w = h * self.scale, w * self.scale
++            out = torch.zeros((1, 3, out_h, out_w), dtype=torch.float32, device="cpu")
++
++            tiles_x = (w + self.tile - 1) // self.tile
++            tiles_y = (h + self.tile - 1) // self.tile
++
++            for y in range(tiles_y):
++                for x in range(tiles_x):
++                    ofs_x = x * self.tile
++                    ofs_y = y * self.tile
++                    in_start_x = max(ofs_x - self.tile_pad, 0)
++                    in_end_x = min(ofs_x + self.tile + self.tile_pad, w)
++                    in_start_y = max(ofs_y - self.tile_pad, 0)
++                    in_end_y = min(ofs_y + self.tile + self.tile_pad, h)
++
++                    in_tile = img_t[:, :, in_start_y:in_end_y, in_start_x:in_end_x].to(
++                        self.device, dtype=torch.float16
++                    )
++                    out_tile = self.model(in_tile).float().cpu()
++
++                    out_start_x = ofs_x * self.scale
++                    out_end_x = min(ofs_x + self.tile, w) * self.scale
++                    out_start_y = ofs_y * self.scale
++                    out_end_y = min(ofs_y + self.tile, h) * self.scale
++
++                    tile_start_x = (ofs_x - in_start_x) * self.scale
++                    tile_end_x = tile_start_x + (out_end_x - out_start_x)
++                    tile_start_y = (ofs_y - in_start_y) * self.scale
++                    tile_end_y = tile_start_y + (out_end_y - out_start_y)
++
++                    out[:, :, out_start_y:out_end_y, out_start_x:out_end_x] = out_tile[
++                        :, :, tile_start_y:tile_end_y, tile_start_x:tile_end_x
++                    ]
++        finally:
++            self.model.to("cpu")
++            torch.cuda.empty_cache()
++
++        out_np = (out.squeeze(0).permute(1, 2, 0).clamp(0.0, 1.0).numpy() * 255.0).round().astype(np.uint8)
++        return Image.fromarray(out_np)
+diff --git a/hy3dpaint/utils/multiview_utils.py b/hy3dpaint/utils/multiview_utils.py
+index 03f0557..745c374 100644
+--- a/hy3dpaint/utils/multiview_utils.py
++++ b/hy3dpaint/utils/multiview_utils.py
+@@ -34,28 +34,53 @@ class multiviewDiffusionNet:
+         self.cfg = cfg
+         self.mode = self.cfg.model.params.stable_diffusion_config.custom_pipeline[2:]
+ 
+-        model_path = huggingface_hub.snapshot_download(
+-            repo_id=config.multiview_pretrained_path,
+-            allow_patterns=["hunyuan3d-paintpbr-v2-1/*"],
+-        )
+-
+-        model_path = os.path.join(model_path, "hunyuan3d-paintpbr-v2-1")
+-        pipeline = DiffusionPipeline.from_pretrained(
+-            model_path,
+-            custom_pipeline=custom_pipeline, 
+-            torch_dtype=torch.float16
++        if os.path.isdir(os.path.join(config.multiview_pretrained_path, "hunyuan3d-paintpbr-v2-1")):
++            model_path = os.path.join(config.multiview_pretrained_path, "hunyuan3d-paintpbr-v2-1")
++        else:
++            model_path = huggingface_hub.snapshot_download(
++                repo_id=config.multiview_pretrained_path,
++                allow_patterns=[
++                    "hunyuan3d-paintpbr-v2-1/model_index.json",
++                    "hunyuan3d-paintpbr-v2-1/scheduler/*",
++                    "hunyuan3d-paintpbr-v2-1/tokenizer/*",
++                    "hunyuan3d-paintpbr-v2-1/feature_extractor/*",
++                    "hunyuan3d-paintpbr-v2-1/vae/*",
++                    "hunyuan3d-paintpbr-v2-1/unet/*",
++                ],
++            )
++            model_path = os.path.join(model_path, "hunyuan3d-paintpbr-v2-1")
++        from diffusers import AutoencoderKL, DDIMScheduler
++        from transformers import CLIPImageProcessor, CLIPTokenizer
++        from hunyuanpaintpbr.pipeline import HunyuanPaintPipeline
++        from hunyuanpaintpbr.unet.modules import UNet2p5DConditionModel
++
++        vae = AutoencoderKL.from_pretrained(os.path.join(model_path, "vae"), torch_dtype=torch.float16)
++        unet = UNet2p5DConditionModel.from_pretrained(os.path.join(model_path, "unet"), torch_dtype=torch.float16)
++        scheduler = DDIMScheduler.from_pretrained(os.path.join(model_path, "scheduler"))
++        tokenizer = CLIPTokenizer.from_pretrained(os.path.join(model_path, "tokenizer"))
++        feature_extractor = CLIPImageProcessor.from_pretrained(os.path.join(model_path, "feature_extractor"))
++        pipeline = HunyuanPaintPipeline(
++            vae=vae,
++            text_encoder=None,
++            tokenizer=tokenizer,
++            unet=unet,
++            scheduler=scheduler,
++            feature_extractor=feature_extractor,
++            safety_checker=None,
+         )
+ 
+         pipeline.scheduler = UniPCMultistepScheduler.from_config(pipeline.scheduler.config, timestep_spacing="trailing")
+         pipeline.set_progress_bar_config(disable=True)
+         pipeline.eval()
++        pipeline.vae.enable_slicing()
++        pipeline.vae.enable_tiling()
+         setattr(pipeline, "view_size", cfg.model.params.get("view_size", 320))
+-        self.pipeline = pipeline.to(self.device)
++        # Keep components on CPU by default for 8GB VRAM; stage-by-stage moved to GPU inside forward_one/denoise
++        self.pipeline = pipeline.to("cpu")
+ 
+         if hasattr(self.pipeline.unet, "use_dino") and self.pipeline.unet.use_dino:
+             from hunyuanpaintpbr.unet.modules import Dino_v2
+-            self.dino_v2 = Dino_v2(config.dino_ckpt_path).to(torch.float16)
+-            self.dino_v2 = self.dino_v2.to(self.device)
++            self.dino_v2 = Dino_v2(config.dino_ckpt_path).to(torch.float16).to("cpu")
+ 
+     def seed_everything(self, seed):
+         random.seed(seed)
+@@ -85,7 +110,7 @@ class multiviewDiffusionNet:
+             control_images[i] = control_images[i].resize((custom_view_size, custom_view_size))
+             if control_images[i].mode == "L":
+                 control_images[i] = control_images[i].point(lambda x: 255 if x > 1 else 0, mode="1")
+-        kwargs = dict(generator=torch.Generator(device=self.pipeline.device).manual_seed(0))
++        kwargs = dict(generator=torch.Generator(device=self.device).manual_seed(0))
+ 
+         num_view = len(control_images) // 2
+         normal_image = [[control_images[i] for i in range(num_view)]]
+@@ -98,7 +123,10 @@ class multiviewDiffusionNet:
+         kwargs["images_position"] = position_image
+ 
+         if hasattr(self.pipeline.unet, "use_dino") and self.pipeline.unet.use_dino:
++            self.dino_v2.to(self.device)
+             dino_hidden_states = self.dino_v2(input_images[0])
++            self.dino_v2.to("cpu")
++            torch.cuda.empty_cache()
+             kwargs["dino_hidden_states"] = dino_hidden_states
+ 
+         sync_condition = None
+diff --git a/hy3dpaint/utils/simplify_mesh_utils.py b/hy3dpaint/utils/simplify_mesh_utils.py
+index 7d3f10a..ca1f659 100644
+--- a/hy3dpaint/utils/simplify_mesh_utils.py
++++ b/hy3dpaint/utils/simplify_mesh_utils.py
+@@ -33,5 +33,5 @@ def mesh_simplify_trimesh(inputpath, outputpath, target_count=40000):
+     face_num = courent.faces.shape[0]
+ 
+     if face_num > target_count:
+-        courent = courent.simplify_quadric_decimation(target_count)
++        courent = courent.simplify_quadric_decimation(face_count=target_count)
+     courent.export(outputpath)

@@ -1,0 +1,689 @@
+{
+  "armchair_body": {
+    "key": "armchair_body",
+    "source_image": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\concepts\\armchair_body.png",
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\partcrafter\\armchair_body_partcrafter.glb",
+    "file_kb": 83184.9,
+    "num_parts_requested": 6,
+    "valid_parts_count": 6,
+    "empty_parts_count": 0,
+    "serialized_glb_geometries": 6,
+    "serialized_part_names": [
+      "part_00",
+      "part_01",
+      "part_02",
+      "part_03",
+      "part_04",
+      "part_05"
+    ],
+    "num_tokens": 1024,
+    "steps": 50,
+    "guidance_scale": 7.0,
+    "seed": 0,
+    "offload_mode": "model",
+    "dtype": "fp16",
+    "generation_time_s": 301.03,
+    "peak_vram_allocated_gb": 3.884,
+    "peak_vram_reserved_gb": 4.334,
+    "total_triangles": 4258668,
+    "total_vertices": 2129530,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 2148836,
+        "vertices": 1074413,
+        "bbox_min": [
+          -0.8568,
+          -0.7017,
+          -0.8801
+        ],
+        "bbox_max": [
+          0.8564,
+          0.9841,
+          0.9003
+        ],
+        "extents": [
+          1.7132,
+          1.6858,
+          1.7804
+        ],
+        "centroid": [
+          -0.0003,
+          0.0608,
+          0.0261
+        ],
+        "volume": 1.197366,
+        "is_watertight": false,
+        "connected_components": 13,
+        "color_rgb": [
+          82,
+          170,
+          220
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 1974734,
+        "vertices": 987509,
+        "bbox_min": [
+          -0.7656,
+          -0.7354,
+          -0.8903
+        ],
+        "bbox_max": [
+          0.7606,
+          0.9112,
+          0.8612
+        ],
+        "extents": [
+          1.5262,
+          1.6465,
+          1.7516
+        ],
+        "centroid": [
+          0.0002,
+          -0.055,
+          -0.1487
+        ],
+        "volume": 2.115962,
+        "is_watertight": false,
+        "connected_components": 88,
+        "color_rgb": [
+          215,
+          91,
+          78
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 63452,
+        "vertices": 31729,
+        "bbox_min": [
+          -0.6355,
+          -1.0009,
+          -0.6925
+        ],
+        "bbox_max": [
+          0.644,
+          0.0749,
+          -0.5174
+        ],
+        "extents": [
+          1.2795,
+          1.0757,
+          0.1751
+        ],
+        "centroid": [
+          0.0047,
+          -0.7254,
+          -0.6028
+        ],
+        "volume": 0.007786,
+        "is_watertight": false,
+        "connected_components": 10,
+        "color_rgb": [
+          45,
+          136,
+          117
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 64126,
+        "vertices": 32065,
+        "bbox_min": [
+          -0.6963,
+          -1.0013,
+          0.6097
+        ],
+        "bbox_max": [
+          0.697,
+          -0.1643,
+          0.785
+        ],
+        "extents": [
+          1.3933,
+          0.8369,
+          0.1753
+        ],
+        "centroid": [
+          -0.0001,
+          -0.7186,
+          0.6986
+        ],
+        "volume": 0.008065,
+        "is_watertight": true,
+        "connected_components": 5,
+        "color_rgb": [
+          247,
+          172,
+          83
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 948,
+        "vertices": 504,
+        "bbox_min": [
+          -0.5891,
+          -0.0394,
+          -0.7705
+        ],
+        "bbox_max": [
+          0.6091,
+          -0.0126,
+          0.8106
+        ],
+        "extents": [
+          1.1981,
+          0.0268,
+          1.5811
+        ],
+        "centroid": [
+          0.3672,
+          -0.026,
+          0.7107
+        ],
+        "volume": 1.1e-05,
+        "is_watertight": true,
+        "connected_components": 15,
+        "color_rgb": [
+          124,
+          121,
+          121
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 6572,
+        "vertices": 3310,
+        "bbox_min": [
+          -0.4641,
+          -0.4023,
+          0.775
+        ],
+        "bbox_max": [
+          0.4694,
+          0.0217,
+          0.8015
+        ],
+        "extents": [
+          0.9335,
+          0.424,
+          0.0265
+        ],
+        "centroid": [
+          0.0045,
+          -0.3535,
+          0.7925
+        ],
+        "volume": 8.5e-05,
+        "is_watertight": true,
+        "connected_components": 12,
+        "color_rgb": [
+          127,
+          171,
+          209
+        ]
+      }
+    ]
+  },
+  "typewriter_body": {
+    "key": "typewriter_body",
+    "source_image": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\concepts\\typewriter_body.png",
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\partcrafter\\typewriter_body_partcrafter.glb",
+    "file_kb": 62908.6,
+    "num_parts_requested": 6,
+    "valid_parts_count": 6,
+    "empty_parts_count": 0,
+    "serialized_glb_geometries": 6,
+    "serialized_part_names": [
+      "part_00",
+      "part_01",
+      "part_02",
+      "part_03",
+      "part_04",
+      "part_05"
+    ],
+    "num_tokens": 1024,
+    "steps": 50,
+    "guidance_scale": 7.0,
+    "seed": 0,
+    "offload_mode": "model",
+    "dtype": "fp16",
+    "generation_time_s": 314.5,
+    "peak_vram_allocated_gb": 3.884,
+    "peak_vram_reserved_gb": 4.328,
+    "total_triangles": 3220874,
+    "total_vertices": 1610187,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 2228702,
+        "vertices": 1114323,
+        "bbox_min": [
+          -0.8371,
+          -0.8627,
+          -0.8858
+        ],
+        "bbox_max": [
+          0.8072,
+          0.4044,
+          0.9111
+        ],
+        "extents": [
+          1.6443,
+          1.267,
+          1.7969
+        ],
+        "centroid": [
+          0.0112,
+          -0.4302,
+          -0.0471
+        ],
+        "volume": 1.034876,
+        "is_watertight": false,
+        "connected_components": 30,
+        "color_rgb": [
+          82,
+          170,
+          220
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 825744,
+        "vertices": 412632,
+        "bbox_min": [
+          -0.9914,
+          -0.1661,
+          -0.8133
+        ],
+        "bbox_max": [
+          0.9969,
+          0.896,
+          -0.3701
+        ],
+        "extents": [
+          1.9882,
+          1.0621,
+          0.4432
+        ],
+        "centroid": [
+          0.0699,
+          0.3022,
+          -0.575
+        ],
+        "volume": 0.090653,
+        "is_watertight": true,
+        "connected_components": 39,
+        "color_rgb": [
+          215,
+          91,
+          78
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 50348,
+        "vertices": 25180,
+        "bbox_min": [
+          -0.5361,
+          -0.4436,
+          -0.7985
+        ],
+        "bbox_max": [
+          0.6008,
+          -0.0024,
+          -0.7036
+        ],
+        "extents": [
+          1.1368,
+          0.4413,
+          0.0949
+        ],
+        "centroid": [
+          0.0326,
+          -0.0433,
+          -0.7515
+        ],
+        "volume": 0.005575,
+        "is_watertight": true,
+        "connected_components": 3,
+        "color_rgb": [
+          45,
+          136,
+          117
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 43096,
+        "vertices": 21550,
+        "bbox_min": [
+          -0.7908,
+          -0.3465,
+          -0.6796
+        ],
+        "bbox_max": [
+          -0.7428,
+          0.6474,
+          0.2625
+        ],
+        "extents": [
+          0.048,
+          0.9939,
+          0.9422
+        ],
+        "centroid": [
+          -0.7662,
+          0.4692,
+          -0.2523
+        ],
+        "volume": 0.001677,
+        "is_watertight": true,
+        "connected_components": 15,
+        "color_rgb": [
+          247,
+          172,
+          83
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 72360,
+        "vertices": 36184,
+        "bbox_min": [
+          -0.3994,
+          -0.7684,
+          0.4292
+        ],
+        "bbox_max": [
+          0.4973,
+          -0.68,
+          0.7258
+        ],
+        "extents": [
+          0.8967,
+          0.0884,
+          0.2966
+        ],
+        "centroid": [
+          0.0503,
+          -0.7222,
+          0.5902
+        ],
+        "volume": 0.007461,
+        "is_watertight": true,
+        "connected_components": 2,
+        "color_rgb": [
+          124,
+          121,
+          121
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 624,
+        "vertices": 318,
+        "bbox_min": [
+          0.3415,
+          -0.5909,
+          0.396
+        ],
+        "bbox_max": [
+          0.4154,
+          -0.1884,
+          0.4113
+        ],
+        "extents": [
+          0.0739,
+          0.4025,
+          0.0153
+        ],
+        "centroid": [
+          0.3775,
+          -0.5515,
+          0.4036
+        ],
+        "volume": 1e-05,
+        "is_watertight": true,
+        "connected_components": 3,
+        "color_rgb": [
+          127,
+          171,
+          209
+        ]
+      }
+    ]
+  },
+  "desk_chair": {
+    "key": "desk_chair",
+    "source_image": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\concepts\\desk_chair.png",
+    "output_glb": "c:\\Users\\halit\\OneDrive\\Desktop\\Demo\\assets_source\\benchmark\\partcrafter\\desk_chair_partcrafter.glb",
+    "file_kb": 21819.0,
+    "num_parts_requested": 6,
+    "valid_parts_count": 6,
+    "empty_parts_count": 0,
+    "serialized_glb_geometries": 6,
+    "serialized_part_names": [
+      "part_00",
+      "part_01",
+      "part_02",
+      "part_03",
+      "part_04",
+      "part_05"
+    ],
+    "num_tokens": 1024,
+    "steps": 50,
+    "guidance_scale": 7.0,
+    "seed": 0,
+    "offload_mode": "model",
+    "dtype": "fp16",
+    "generation_time_s": 280.72,
+    "peak_vram_allocated_gb": 3.884,
+    "peak_vram_reserved_gb": 4.328,
+    "total_triangles": 1116634,
+    "total_vertices": 558638,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 217360,
+        "vertices": 108670,
+        "bbox_min": [
+          -0.6382,
+          -0.9926,
+          -0.5887
+        ],
+        "bbox_max": [
+          0.5499,
+          0.4424,
+          0.6417
+        ],
+        "extents": [
+          1.1881,
+          1.435,
+          1.2304
+        ],
+        "centroid": [
+          -0.0224,
+          -0.7261,
+          0.1113
+        ],
+        "volume": 0.027325,
+        "is_watertight": true,
+        "connected_components": 34,
+        "color_rgb": [
+          82,
+          170,
+          220
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 47146,
+        "vertices": 23707,
+        "bbox_min": [
+          -0.4721,
+          -0.9859,
+          -0.6432
+        ],
+        "bbox_max": [
+          0.8358,
+          0.7355,
+          0.2247
+        ],
+        "extents": [
+          1.3079,
+          1.7214,
+          0.8679
+        ],
+        "centroid": [
+          0.3756,
+          -0.4268,
+          -0.5736
+        ],
+        "volume": 0.00135,
+        "is_watertight": true,
+        "connected_components": 161,
+        "color_rgb": [
+          215,
+          91,
+          78
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 646702,
+        "vertices": 323333,
+        "bbox_min": [
+          -0.4764,
+          -0.3781,
+          -0.5393
+        ],
+        "bbox_max": [
+          0.4375,
+          0.9982,
+          0.628
+        ],
+        "extents": [
+          0.9139,
+          1.3763,
+          1.1673
+        ],
+        "centroid": [
+          -0.0058,
+          0.0933,
+          -0.1091
+        ],
+        "volume": 0.231033,
+        "is_watertight": true,
+        "connected_components": 2,
+        "color_rgb": [
+          45,
+          136,
+          117
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 49134,
+        "vertices": 24695,
+        "bbox_min": [
+          -0.448,
+          -0.987,
+          -0.673
+        ],
+        "bbox_max": [
+          0.4595,
+          0.7355,
+          0.2435
+        ],
+        "extents": [
+          0.9075,
+          1.7225,
+          0.9166
+        ],
+        "centroid": [
+          -0.3655,
+          -0.5268,
+          -0.6017
+        ],
+        "volume": 0.001348,
+        "is_watertight": true,
+        "connected_components": 151,
+        "color_rgb": [
+          247,
+          172,
+          83
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 125408,
+        "vertices": 62707,
+        "bbox_min": [
+          -0.5096,
+          -0.3158,
+          -0.4646
+        ],
+        "bbox_max": [
+          0.5051,
+          0.4667,
+          0.4573
+        ],
+        "extents": [
+          1.0147,
+          0.7825,
+          0.9219
+        ],
+        "centroid": [
+          0.0005,
+          0.181,
+          0.1054
+        ],
+        "volume": 0.01325,
+        "is_watertight": false,
+        "connected_components": 3,
+        "color_rgb": [
+          124,
+          121,
+          121
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 30884,
+        "vertices": 15526,
+        "bbox_min": [
+          -0.1773,
+          0.1186,
+          -0.4678
+        ],
+        "bbox_max": [
+          0.1729,
+          0.629,
+          0.4228
+        ],
+        "extents": [
+          0.3501,
+          0.5104,
+          0.8907
+        ],
+        "centroid": [
+          -0.0106,
+          0.3633,
+          -0.2739
+        ],
+        "volume": 0.000653,
+        "is_watertight": true,
+        "connected_components": 45,
+        "color_rgb": [
+          127,
+          171,
+          209
+        ]
+      }
+    ]
+  }
+}
