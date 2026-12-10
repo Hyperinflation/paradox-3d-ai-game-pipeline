@@ -1,0 +1,732 @@
+{
+  "armchair_body__hy21": {
+    "file_mb": 6.86,
+    "mesh_objects": 1,
+    "vertices": 26817,
+    "polygons": 40000,
+    "triangles": 40000,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 2048,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 2048,
+        "h": 2048
+      },
+      {
+        "name": "Image_1",
+        "w": 2048,
+        "h": 2048
+      }
+    ],
+    "render_time_s": 8.01,
+    "renders": {
+      "front": "armchair_body__hy21_front.png",
+      "back": "armchair_body__hy21_back.png",
+      "wire": "armchair_body__hy21_wire.png"
+    }
+  },
+  "armchair_body__hy21_studio": {
+    "file_mb": 22.8,
+    "mesh_objects": 1,
+    "vertices": 12489,
+    "polygons": 21976,
+    "triangles": 21976,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "armchair_body_hy21_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "armchair_body_hy21_metallic-armchair_body_hy21_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "armchair_body_hy21_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "restored_quads": 10896,
+    "restored_quad_pct": 98.3,
+    "render_time_s": 6.88,
+    "renders": {
+      "front": "armchair_body__hy21_studio_front.png",
+      "back": "armchair_body__hy21_studio_back.png",
+      "wire": "armchair_body__hy21_studio_wire.png"
+    }
+  },
+  "armchair_body__partcrafter": {
+    "file_mb": 67.91,
+    "mesh_objects": 6,
+    "vertices": 1780316,
+    "polygons": 3560212,
+    "triangles": 3560212,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 0,
+    "textures": [],
+    "render_time_s": 11.02,
+    "renders": {
+      "front": "armchair_body__partcrafter_front.png",
+      "exploded": "armchair_body__partcrafter_exploded.png"
+    }
+  },
+  "armchair_body__trellis2": {
+    "file_mb": 36.25,
+    "mesh_objects": 1,
+    "vertices": 169737,
+    "polygons": 89187,
+    "triangles": 89187,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "Image_1",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 3.45,
+    "renders": {
+      "front": "armchair_body__trellis2_front.png"
+    }
+  },
+  "armchair_body__trellis2_studio": {
+    "file_mb": 2.6,
+    "mesh_objects": 1,
+    "vertices": 324,
+    "polygons": 328,
+    "triangles": 328,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "armchair_body_trellis2_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "armchair_body_trellis2_metallic-armchair_body_trellis2_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "armchair_body_trellis2_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 1.91,
+    "renders": {
+      "front": "armchair_body__trellis2_studio_front.png"
+    }
+  },
+  "dale_full_apose_nano__hy21": {
+    "file_mb": 5.78,
+    "mesh_objects": 1,
+    "vertices": 24497,
+    "polygons": 40000,
+    "triangles": 40000,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 2048,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 2048,
+        "h": 2048
+      },
+      {
+        "name": "Image_1",
+        "w": 2048,
+        "h": 2048
+      }
+    ],
+    "render_time_s": 4.72,
+    "renders": {
+      "front": "dale_full_apose_nano__hy21_front.png",
+      "back": "dale_full_apose_nano__hy21_back.png",
+      "wire": "dale_full_apose_nano__hy21_wire.png"
+    }
+  },
+  "dale_full_apose_nano__hy21_studio": {
+    "file_mb": 22.98,
+    "mesh_objects": 1,
+    "vertices": 13982,
+    "polygons": 22748,
+    "triangles": 22748,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "dale_full_apose_nano_hy21_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "dale_full_apose_nano_hy21_metallic-dale_full_apose_nano_hy21_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "dale_full_apose_nano_hy21_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "restored_quads": 11173,
+    "restored_quad_pct": 96.5,
+    "render_time_s": 6.35,
+    "renders": {
+      "front": "dale_full_apose_nano__hy21_studio_front.png",
+      "back": "dale_full_apose_nano__hy21_studio_back.png",
+      "wire": "dale_full_apose_nano__hy21_studio_wire.png"
+    }
+  },
+  "dale_full_apose_nano__partcrafter": {
+    "file_mb": 12.76,
+    "mesh_objects": 6,
+    "vertices": 334471,
+    "polygons": 668866,
+    "triangles": 668866,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 0,
+    "textures": [],
+    "render_time_s": 3.89,
+    "renders": {
+      "front": "dale_full_apose_nano__partcrafter_front.png",
+      "exploded": "dale_full_apose_nano__partcrafter_exploded.png"
+    }
+  },
+  "dale_full_apose_nano__trellis2": {
+    "file_mb": 31.44,
+    "mesh_objects": 1,
+    "vertices": 157398,
+    "polygons": 97407,
+    "triangles": 97407,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "Image_1",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 3.39,
+    "renders": {
+      "front": "dale_full_apose_nano__trellis2_front.png"
+    }
+  },
+  "dale_full_apose_nano__trellis2_studio": {
+    "file_mb": 7.95,
+    "mesh_objects": 1,
+    "vertices": 16927,
+    "polygons": 30428,
+    "triangles": 30428,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "dale_full_apose_nano_trellis2_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "dale_full_apose_nano_trellis2_metallic-dale_full_apose_nano_trellis2_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "dale_full_apose_nano_trellis2_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 2.46,
+    "renders": {
+      "front": "dale_full_apose_nano__trellis2_studio_front.png"
+    }
+  },
+  "desk_chair__hy21": {
+    "file_mb": 6.42,
+    "mesh_objects": 1,
+    "vertices": 26470,
+    "polygons": 40000,
+    "triangles": 40000,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 2048,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 2048,
+        "h": 2048
+      },
+      {
+        "name": "Image_1",
+        "w": 2048,
+        "h": 2048
+      }
+    ],
+    "render_time_s": 4.99,
+    "renders": {
+      "front": "desk_chair__hy21_front.png",
+      "back": "desk_chair__hy21_back.png",
+      "wire": "desk_chair__hy21_wire.png"
+    }
+  },
+  "desk_chair__hy21_studio": {
+    "file_mb": 23.97,
+    "mesh_objects": 1,
+    "vertices": 14975,
+    "polygons": 23180,
+    "triangles": 23180,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "desk_chair_hy21_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "desk_chair_hy21_metallic-desk_chair_hy21_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "desk_chair_hy21_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "restored_quads": 11411,
+    "restored_quad_pct": 97.0,
+    "render_time_s": 6.41,
+    "renders": {
+      "front": "desk_chair__hy21_studio_front.png",
+      "back": "desk_chair__hy21_studio_back.png",
+      "wire": "desk_chair__hy21_studio_wire.png"
+    }
+  },
+  "desk_chair__partcrafter": {
+    "file_mb": 27.1,
+    "mesh_objects": 6,
+    "vertices": 710460,
+    "polygons": 1420168,
+    "triangles": 1420168,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 0,
+    "textures": [],
+    "render_time_s": 5.96,
+    "renders": {
+      "front": "desk_chair__partcrafter_front.png",
+      "exploded": "desk_chair__partcrafter_exploded.png"
+    }
+  },
+  "desk_chair__trellis2": {
+    "file_mb": 39.8,
+    "mesh_objects": 1,
+    "vertices": 153406,
+    "polygons": 75560,
+    "triangles": 75560,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "Image_1",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 3.58,
+    "renders": {
+      "front": "desk_chair__trellis2_front.png"
+    }
+  },
+  "desk_chair__trellis2_studio": {
+    "file_mb": 14.76,
+    "mesh_objects": 1,
+    "vertices": 18395,
+    "polygons": 21682,
+    "triangles": 21682,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "desk_chair_trellis2_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "desk_chair_trellis2_metallic-desk_chair_trellis2_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "desk_chair_trellis2_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 2.67,
+    "renders": {
+      "front": "desk_chair__trellis2_studio_front.png"
+    }
+  },
+  "mr_crow_part_head_nano__hy21": {
+    "file_mb": 3.47,
+    "mesh_objects": 1,
+    "vertices": 25401,
+    "polygons": 40000,
+    "triangles": 40000,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 2048,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 2048,
+        "h": 2048
+      },
+      {
+        "name": "Image_1",
+        "w": 2048,
+        "h": 2048
+      }
+    ],
+    "render_time_s": 4.2,
+    "renders": {
+      "front": "mr_crow_part_head_nano__hy21_front.png",
+      "back": "mr_crow_part_head_nano__hy21_back.png",
+      "wire": "mr_crow_part_head_nano__hy21_wire.png"
+    }
+  },
+  "mr_crow_part_head_nano__hy21_studio": {
+    "file_mb": 16.03,
+    "mesh_objects": 1,
+    "vertices": 15017,
+    "polygons": 24354,
+    "triangles": 24354,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "mr_crow_part_head_nano_hy21_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "mr_crow_part_head_nano_hy21_metallic-mr_crow_part_head_nano_hy21_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "mr_crow_part_head_nano_hy21_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "restored_quads": 11947,
+    "restored_quad_pct": 96.3,
+    "render_time_s": 5.93,
+    "renders": {
+      "front": "mr_crow_part_head_nano__hy21_studio_front.png",
+      "back": "mr_crow_part_head_nano__hy21_studio_back.png",
+      "wire": "mr_crow_part_head_nano__hy21_studio_wire.png"
+    }
+  },
+  "mr_crow_part_head_nano__partcrafter": {
+    "file_mb": 17.99,
+    "mesh_objects": 6,
+    "vertices": 471457,
+    "polygons": 942578,
+    "triangles": 942578,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 0,
+    "textures": [],
+    "render_time_s": 4.75,
+    "renders": {
+      "front": "mr_crow_part_head_nano__partcrafter_front.png",
+      "exploded": "mr_crow_part_head_nano__partcrafter_exploded.png"
+    }
+  },
+  "mr_crow_part_head_nano__trellis2": {
+    "file_mb": 45.15,
+    "mesh_objects": 1,
+    "vertices": 173802,
+    "polygons": 92516,
+    "triangles": 92516,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "Image_1",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 3.87,
+    "renders": {
+      "front": "mr_crow_part_head_nano__trellis2_front.png"
+    }
+  },
+  "mr_crow_part_head_nano__trellis2_studio": {
+    "file_mb": 5.04,
+    "mesh_objects": 1,
+    "vertices": 892,
+    "polygons": 1372,
+    "triangles": 1372,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "mr_crow_part_head_nano_trellis2_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "mr_crow_part_head_nano_trellis2_metallic-mr_crow_part_head_nano_trellis2_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "mr_crow_part_head_nano_trellis2_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 2.12,
+    "renders": {
+      "front": "mr_crow_part_head_nano__trellis2_studio_front.png"
+    }
+  },
+  "typewriter_body__hy21": {
+    "file_mb": 8.0,
+    "mesh_objects": 1,
+    "vertices": 31963,
+    "polygons": 40000,
+    "triangles": 40000,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 2048,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 2048,
+        "h": 2048
+      },
+      {
+        "name": "Image_1",
+        "w": 2048,
+        "h": 2048
+      }
+    ],
+    "render_time_s": 5.06,
+    "renders": {
+      "front": "typewriter_body__hy21_front.png",
+      "back": "typewriter_body__hy21_back.png",
+      "wire": "typewriter_body__hy21_wire.png"
+    }
+  },
+  "typewriter_body__hy21_studio": {
+    "file_mb": 28.61,
+    "mesh_objects": 1,
+    "vertices": 17525,
+    "polygons": 22778,
+    "triangles": 22778,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "typewriter_body_hy21_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "typewriter_body_hy21_metallic-typewriter_body_hy21_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "typewriter_body_hy21_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "restored_quads": 10382,
+    "restored_quad_pct": 83.8,
+    "render_time_s": 6.72,
+    "renders": {
+      "front": "typewriter_body__hy21_studio_front.png",
+      "back": "typewriter_body__hy21_studio_back.png",
+      "wire": "typewriter_body__hy21_studio_wire.png"
+    }
+  },
+  "typewriter_body__partcrafter": {
+    "file_mb": 76.77,
+    "mesh_objects": 6,
+    "vertices": 2012322,
+    "polygons": 4024416,
+    "triangles": 4024416,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 0,
+    "textures": [],
+    "render_time_s": 12.67,
+    "renders": {
+      "front": "typewriter_body__partcrafter_front.png",
+      "exploded": "typewriter_body__partcrafter_exploded.png"
+    }
+  },
+  "typewriter_body__trellis2": {
+    "file_mb": 37.3,
+    "mesh_objects": 1,
+    "vertices": 166186,
+    "polygons": 97386,
+    "triangles": 97386,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "Image_0",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "Image_1",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 3.69,
+    "renders": {
+      "front": "typewriter_body__trellis2_front.png"
+    }
+  },
+  "typewriter_body__trellis2_studio": {
+    "file_mb": 6.08,
+    "mesh_objects": 1,
+    "vertices": 3440,
+    "polygons": 5776,
+    "triangles": 5776,
+    "quads": 0,
+    "quad_pct": 0.0,
+    "armatures": 0,
+    "bones": 0,
+    "max_tex": 4096,
+    "textures": [
+      {
+        "name": "typewriter_body_trellis2_albedo_4096",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "typewriter_body_trellis2_metallic-typewriter_body_trellis2_roughness",
+        "w": 4096,
+        "h": 4096
+      },
+      {
+        "name": "typewriter_body_trellis2_normal_4096",
+        "w": 4096,
+        "h": 4096
+      }
+    ],
+    "render_time_s": 2.22,
+    "renders": {
+      "front": "typewriter_body__trellis2_studio_front.png"
+    }
+  }
+}

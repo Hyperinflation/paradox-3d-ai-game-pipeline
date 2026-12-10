@@ -1,0 +1,14 @@
+{
+  "source": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/mr_crow_part_head_nano_hy21.glb",
+  "quads": 12177,
+  "bake_res": 4096,
+  "textures": {
+    "albedo": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/textures_4k/mr_crow_part_head_nano_hy21_albedo_4096.png",
+    "normal": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/textures_4k/mr_crow_part_head_nano_hy21_normal_4096.png",
+    "roughness": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/textures_4k/mr_crow_part_head_nano_hy21_roughness_4096.png",
+    "metallic": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/textures_4k/mr_crow_part_head_nano_hy21_metallic_4096.png"
+  },
+  "rigify_dual_quat": false,
+  "blend": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/mr_crow_part_head_nano_hy21_studio.blend",
+  "glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/studio_retopo_4kbake_rigify/mr_crow_part_head_nano_hy21/mr_crow_part_head_nano_hy21_studio_quad_4k.glb"
+}

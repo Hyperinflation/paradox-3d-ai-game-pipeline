@@ -1,0 +1,16 @@
+input_images/*
+!input_images/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+
+.hf_cache/
+*.glb
+*.gltf
+*.obj
+*.mtl
+*.ply
+*.png
+*.jpg
+*.jpeg
+*.webp

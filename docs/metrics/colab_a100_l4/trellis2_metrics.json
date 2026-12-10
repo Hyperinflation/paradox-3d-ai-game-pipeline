@@ -1,0 +1,107 @@
+{
+  "armchair_body": {
+    "source_image": "armchair_body.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "1536_4K",
+    "pipeline_type": "1536_cascade",
+    "texture_size": 4096,
+    "time_s": 1264.95,
+    "peak_vram_gb": 52.63,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/trellis2/armchair_body_trellis2.glb",
+    "vertices": 169737,
+    "faces": 89187,
+    "albedo_res": [
+      4096,
+      4096
+    ],
+    "mr_res": [
+      4096,
+      4096
+    ],
+    "file_size_mb": 36.25
+  },
+  "dale_full_apose_nano": {
+    "source_image": "dale_full_apose_nano.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "1536_4K",
+    "pipeline_type": "1024",
+    "texture_size": 4096,
+    "time_s": 137.16,
+    "peak_vram_gb": 19.22,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/trellis2/dale_full_apose_nano_trellis2.glb",
+    "vertices": 157398,
+    "faces": 97407,
+    "albedo_res": [
+      4096,
+      4096
+    ],
+    "mr_res": [
+      4096,
+      4096
+    ],
+    "file_size_mb": 31.44
+  },
+  "desk_chair": {
+    "source_image": "desk_chair.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "1536_4K",
+    "pipeline_type": "1024",
+    "texture_size": 4096,
+    "time_s": 293.3,
+    "peak_vram_gb": 20.5,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/trellis2/desk_chair_trellis2.glb",
+    "vertices": 153406,
+    "faces": 75561,
+    "albedo_res": [
+      4096,
+      4096
+    ],
+    "mr_res": [
+      4096,
+      4096
+    ],
+    "file_size_mb": 39.8
+  },
+  "mr_crow_part_head_nano": {
+    "source_image": "mr_crow_part_head_nano.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "1536_4K",
+    "pipeline_type": "1024",
+    "texture_size": 4096,
+    "time_s": 447.49,
+    "peak_vram_gb": 36.38,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/trellis2/mr_crow_part_head_nano_trellis2.glb",
+    "vertices": 173802,
+    "faces": 92516,
+    "albedo_res": [
+      4096,
+      4096
+    ],
+    "mr_res": [
+      4096,
+      4096
+    ],
+    "file_size_mb": 45.15
+  },
+  "typewriter_body": {
+    "source_image": "typewriter_body.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "1536_4K",
+    "pipeline_type": "1024",
+    "texture_size": 4096,
+    "time_s": 223.38,
+    "peak_vram_gb": 16.98,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/trellis2/typewriter_body_trellis2.glb",
+    "vertices": 166186,
+    "faces": 97386,
+    "albedo_res": [
+      4096,
+      4096
+    ],
+    "mr_res": [
+      4096,
+      4096
+    ],
+    "file_size_mb": 37.3
+  }
+}

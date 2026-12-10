@@ -128,6 +128,16 @@ Bizim **`QuadriFlow (%100 Pure Quad) + 4K Cycles PBR Matte Bake`** hattımız bu
 | **Oda İçi 40+ Prop & Hızlı İterasyon** (Kitap, şişe, lamba, tablo, anahtar) | **TRELLIS.2 (`1024³` FP16)** → Blender Decimate/Clean → GLB PNG Fix | 30 sn/obje hızı + MIT lisansı + şeffaflık/açık yüzey desteği |
 | **İnteraktif Parçalı Mobilya** (Açılan çekmece, dönen telefon kadranı, menteşeli tablo) | **Hibrit:** Ana gövde AI (HY2.1 / TRELLIS.2) + hareketli mekanizma **Blender Prosedürel Python** (`tools/asset_pipeline/procedural/`) | Gerçek pivot noktası, sıfır mesh çarpışması, 100% deterministik animasyon |
 
+### 5.3 Google Colab Pro (A100-80GB & L4-24GB) Bulut 4K Modelleme Benchmark'ı
+
+Aynı 5 konsept görselini **Google Colab Pro (A100-80GB + L4-24GB)** bulut makinelerinde de uçtan uca test edip (**Hunyuan3D 2.1 `512³` Shape ~57 sn + L4 6-Görüş 2K PBR Paint ~103 sn → Headless Blender 4.5.9 QuadriFlow ~11K Pure Quad + 4K 4-Kanal Bake + Matte**, ayrıca **PartCrafter 6-Parça ~52 sn**), tüm çıktıları yerel **RTX 5070 Cycles OPTIX** ile sıfır birim harcayarak 50 açıdan renderlayıp kıyasladık:
+
+![Colab Pro 4K Genel Özet Paftası](docs/images/colab_4k_overview_all_5_models.png)
+
+- **6–8× Bulut Hızlanması:** Hunyuan3D 2.1 Shape (`octree=512³`) A100 üzerinde **~57 sn**, PartCrafter 6-Parça **~48–58 sn** sürdü; L4 üzerinde 2K PBR Paint **~95–120 sn** (`~10.6 GB` pik VRAM) ile tamamlandı.
+- **5/5 Stüdyo 4K Dönüşüm:** Ham 40K üçgen ağlar **`10.988 – 12.177` Pure Quad + 4096×4096 4-Kanal PBR (Albedo / Normal / Roughness / Metallic)** stüdyo modellerine dönüştürüldü.
+- **Colab Python 3.13 / `cu130` / `transformers 5.x` Bulguları & 2K vs 4K Karar Matrisi:** Tüm teknik yamalar, TRELLIS.2 Colab `cu130/mslk` voksel gürültüsü teşhisi ve 5 varlığın detaylı paftaları **[05 — Google Colab Pro Bulut 3D AI Rehberi](docs/05_COLAB_PRO_A100_L4_3D_AI_GUIDE.md)** belgesinde yer alıyor.
+
 ---
 
 ## 6. Sinematik VFX & Canlı Mobil Oyun Çıktıları
@@ -160,6 +170,8 @@ Her bir sistemin kurulum komutları, karşılaşılan gerçek hatalar ve çözü
    - GLB JPEG→PNG dönüşümü, fiziksel ayna `SubViewport`, dokunmatik bulmaca mimarisi, Android export preset hataları ve USB-C ADB dağıtımı.
 4. **[04 — Yol Haritası ve Kayıtlı Bilinen Hatalar (v3 Backlog)](docs/04_ROADMAP_AND_KNOWN_ISSUES.md)**
    - Oyun geliştirme tarafı benchmark için duraklatıldığında kayıt altına alınan 6 açık v3 iyileştirme maddesi.
+5. **[05 — Google Colab Pro (A100-80GB & L4-24GB) Bulut 3D AI Modelleme & 4K Stüdyo Rehberi](docs/05_COLAB_PRO_A100_L4_3D_AI_GUIDE.md)**
+   - Colab Ubuntu 24.04 / Python 3.13 / CUDA 13.0 / `transformers 5.x` uyumluluk yamaları (Hunyuan3D 2.1, PartCrafter, Headless Blender 4.5.9 LTS), TRELLIS.2 `cu130/mslk` teşhisi, 2K vs 4K üretim karar rehberi ve yerel RTX 5070 OPTIX kıyaslama paftaları.
 
 ---
 
@@ -174,8 +186,10 @@ Her bir sistemin kurulum komutları, karşılaşılan gerçek hatalar ve çözü
 │   ├── 02_BLENDER_QUADRIFLOW_RIGIFY_AND_VFX_GUIDE.md
 │   ├── 03_GODOT4_ANDROID_S24FE_GUIDE.md
 │   ├── 04_ROADMAP_AND_KNOWN_ISSUES.md
-│   ├── images/                        # Tüm kıyaslama paftaları & vitrin kareleri
-│   └── metrics/                       # Hunyuan3D 2.1 & PartCrafter ham JSON metrikleri
+│   ├── 05_COLAB_PRO_A100_L4_3D_AI_GUIDE.md
+│   ├── images/                        # Tüm kıyaslama paftaları & vitrin kareleri (yerel + Colab 4K)
+│   └── metrics/                       # Yerel 8GB ve Colab A100/L4 ham JSON metrikleri
+├── 3d-ai-colab-workflow/              # Google Colab Pro (A100/L4) 3D AI notebook'ları & RTX 5070 render/pafta scriptleri
 ├── tools/
 │   ├── hunyuan21_8gb/                 # Windows 8GB sıfır-MSVC yaması + benchmark runner
 │   ├── partcrafter_8gb/               # Windows 8GB offload yaması + 6-parça runner

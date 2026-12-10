@@ -1,0 +1,127 @@
+{
+  "armchair_body": {
+    "source_image": "armchair_body.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "ULTRA_A100",
+    "shape_time_s": 57.72,
+    "shape_peak_vram_gb": 8.65,
+    "shape_vertices": 1087514,
+    "shape_faces": 2175032,
+    "paint_gpu": "NVIDIA L4",
+    "paint_views": 6,
+    "paint_res": 512,
+    "paint_time_s": 105.7,
+    "paint_peak_vram_gb": 10.52,
+    "pbr_faces": 40000,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "pbr_size_mb": 6.86,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/armchair_body_hy21.glb"
+  },
+  "dale_full_apose_nano": {
+    "source_image": "dale_full_apose_nano.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "ULTRA_A100",
+    "shape_time_s": 56.74,
+    "shape_peak_vram_gb": 8.65,
+    "shape_vertices": 324522,
+    "shape_faces": 649034,
+    "paint_gpu": "NVIDIA L4",
+    "paint_views": 6,
+    "paint_res": 512,
+    "paint_time_s": 95.85,
+    "paint_peak_vram_gb": 10.62,
+    "pbr_faces": 40000,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "pbr_size_mb": 5.78,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/dale_full_apose_nano_hy21.glb"
+  },
+  "desk_chair": {
+    "source_image": "desk_chair.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "ULTRA_A100",
+    "shape_time_s": 57.11,
+    "shape_peak_vram_gb": 8.65,
+    "shape_vertices": 549942,
+    "shape_faces": 1099924,
+    "paint_gpu": "NVIDIA L4",
+    "paint_views": 6,
+    "paint_res": 512,
+    "paint_time_s": 100.99,
+    "paint_peak_vram_gb": 10.68,
+    "pbr_faces": 40000,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "pbr_size_mb": 6.42,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/desk_chair_hy21.glb"
+  },
+  "mr_crow_part_head_nano": {
+    "source_image": "mr_crow_part_head_nano.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "ULTRA_A100",
+    "shape_time_s": 56.92,
+    "shape_peak_vram_gb": 8.65,
+    "shape_vertices": 493593,
+    "shape_faces": 987188,
+    "paint_gpu": "NVIDIA L4",
+    "paint_views": 6,
+    "paint_res": 512,
+    "paint_time_s": 95.37,
+    "paint_peak_vram_gb": 10.78,
+    "pbr_faces": 40000,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "pbr_size_mb": 3.47,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/mr_crow_part_head_nano_hy21.glb"
+  },
+  "typewriter_body": {
+    "source_image": "typewriter_body.png",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "tier": "ULTRA_A100",
+    "shape_time_s": 58.22,
+    "shape_peak_vram_gb": 8.65,
+    "shape_vertices": 1265514,
+    "shape_faces": 2531248,
+    "paint_gpu": "NVIDIA L4",
+    "paint_views": 6,
+    "paint_res": 512,
+    "paint_time_s": 119.81,
+    "paint_peak_vram_gb": 10.7,
+    "pbr_faces": 40000,
+    "albedo_res": [
+      2048,
+      2048
+    ],
+    "mr_res": [
+      2048,
+      2048
+    ],
+    "pbr_size_mb": 8.0,
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/hunyuan21/typewriter_body_hy21.glb"
+  }
+}

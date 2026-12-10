@@ -1,0 +1,307 @@
+{
+  "armchair_body": {
+    "time_s": 56.35,
+    "valid_parts": 6,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 2643712,
+        "extents": [
+          1.7096,
+          1.069,
+          1.575
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 754944,
+        "extents": [
+          1.397,
+          1.0714,
+          0.6204
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 82088,
+        "extents": [
+          0.1678,
+          1.7277,
+          1.3308
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 74648,
+        "extents": [
+          0.167,
+          1.7279,
+          1.3275
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 2910,
+        "extents": [
+          0.4335,
+          0.4541,
+          0.4581
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 1920,
+        "extents": [
+          1.294,
+          0.6138,
+          0.0693
+        ]
+      }
+    ],
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/partcrafter/armchair_body_partcrafter.glb"
+  },
+  "dale_full_apose_nano": {
+    "time_s": 47.75,
+    "valid_parts": 6,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 486932,
+        "extents": [
+          1.0958,
+          1.9962,
+          0.3889
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 23792,
+        "extents": [
+          0.1658,
+          0.9032,
+          0.7872
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 126560,
+        "extents": [
+          0.3067,
+          1.0121,
+          0.3307
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 15670,
+        "extents": [
+          0.1358,
+          0.4869,
+          0.8568
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 15676,
+        "extents": [
+          0.1371,
+          0.2985,
+          0.4997
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 244,
+        "extents": [
+          0.0242,
+          0.0309,
+          0.013
+        ]
+      }
+    ],
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/partcrafter/dale_full_apose_nano_partcrafter.glb"
+  },
+  "desk_chair": {
+    "time_s": 48.8,
+    "valid_parts": 6,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 180820,
+        "extents": [
+          1.1346,
+          0.8734,
+          1.303
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 121624,
+        "extents": [
+          0.9728,
+          1.1271,
+          0.8229
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 42870,
+        "extents": [
+          0.5075,
+          1.7637,
+          0.9161
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 303568,
+        "extents": [
+          0.8656,
+          1.2741,
+          0.299
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 758642,
+        "extents": [
+          0.8351,
+          0.448,
+          0.8697
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 12648,
+        "extents": [
+          0.0677,
+          0.6398,
+          0.9159
+        ]
+      }
+    ],
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/partcrafter/desk_chair_partcrafter.glb"
+  },
+  "mr_crow_part_head_nano": {
+    "time_s": 49.04,
+    "valid_parts": 6,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 757074,
+        "extents": [
+          0.7697,
+          1.2484,
+          1.9927
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 65042,
+        "extents": [
+          0.3636,
+          1.0116,
+          0.9676
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 65736,
+        "extents": [
+          0.3635,
+          0.9682,
+          0.9628
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 11932,
+        "extents": [
+          0.1284,
+          0.8777,
+          0.1328
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 12906,
+        "extents": [
+          0.1324,
+          0.4928,
+          0.1325
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 29904,
+        "extents": [
+          0.1632,
+          0.089,
+          0.5721
+        ]
+      }
+    ],
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/partcrafter/mr_crow_part_head_nano_partcrafter.glb"
+  },
+  "typewriter_body": {
+    "time_s": 57.67,
+    "valid_parts": 6,
+    "parts": [
+      {
+        "name": "part_00",
+        "triangles": 1678036,
+        "extents": [
+          1.9498,
+          1.3607,
+          1.5271
+        ]
+      },
+      {
+        "name": "part_01",
+        "triangles": 2120820,
+        "extents": [
+          1.7359,
+          1.1179,
+          1.5948
+        ]
+      },
+      {
+        "name": "part_02",
+        "triangles": 47580,
+        "extents": [
+          1.2617,
+          0.4625,
+          0.3746
+        ]
+      },
+      {
+        "name": "part_03",
+        "triangles": 176096,
+        "extents": [
+          1.5818,
+          0.3162,
+          0.157
+        ]
+      },
+      {
+        "name": "part_04",
+        "triangles": 1342,
+        "extents": [
+          0.0271,
+          1.0486,
+          0.9214
+        ]
+      },
+      {
+        "name": "part_05",
+        "triangles": 568,
+        "extents": [
+          1.5791,
+          0.1059,
+          0.107
+        ]
+      }
+    ],
+    "output_glb": "/content/drive/MyDrive/3d-ai-colab-workflow/outputs/partcrafter/typewriter_body_partcrafter.glb"
+  }
+}
